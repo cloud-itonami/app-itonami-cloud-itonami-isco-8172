@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-817-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco8172",
+  "ontologySha256": "d54713c646cbeaf299b395e876cd3c1364b5072c796bc2cf162a640664d28801",
+  "ontologyMetadataSha256": "40566ad6acc07da56f782dce2460cfd4b26c2175f3b7b7b61789713144045d07",
+  "sdkTreeSha256": "56f39078ef68b267431929b031c7bbc2ce5793e29127e4731c71e4878e74e303",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "cc44f70923f0ddbbcea187eae4d0f1f442ed7737d08c3cf3c9c6a75b088a75b0"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "94a3ea558f8d79a22f09c86d4faadf62832b98133e967e275b7cbb46b4ccbded"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "e4d11ebc4c3e1bb45e3ea8733bc2599b87178da93acd68a690dd2dbf21db25a8"
+    },
+    {
+      "path": "sdk/ontology/actions/approveBladeProximityOperation.ts",
+      "sha256": "70a8f4b330770546f6dd61741c0586ade0a46083d5292d3319ccf2e38bdaf901"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchMonitoringRobot.ts",
+      "sha256": "e0232666ecf8182a05fd8d3ebf42783ebfb95e74863bc9fcd728c75895612f42"
+    },
+    {
+      "path": "sdk/ontology/actions/governDustLevelCheck.ts",
+      "sha256": "1a9376a8214c159d4016e356931934f0d47bc6da1d4905111176bcb6db125881"
+    },
+    {
+      "path": "sdk/ontology/actions/intakeWoodProcessingBatch.ts",
+      "sha256": "74b13989a2a80de058586777867b652fad3b2b5077e89bf775616ce8c16ef315"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeThroughputRate.ts",
+      "sha256": "fe02aacc9eaa4b284e22e631cd4b7f5068b33e1e5459a934df64bebae8f49d97"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "305cbadc45474252aaf397cd9a3dc8b27c427268b46aaee2e81b1a77304e9b5b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "ac0db29cbf78ffae4be20d1bd94a3f53b28073980602f28368154f8937526c18"
+    },
+    {
+      "path": "sdk/ontology/objects/DustMeasurement.ts",
+      "sha256": "f6b9a8e968eff64c0dae3e5e7ac28910869d9b87207f22ccd8b99f3e969f8da9"
+    },
+    {
+      "path": "sdk/ontology/objects/HumanApprovalRecord.ts",
+      "sha256": "dd105ae42edbd60b81152606a9028dc90ae8d3897079dc59d0c5725c1c0c590e"
+    },
+    {
+      "path": "sdk/ontology/objects/PlantMonitoringRobot.ts",
+      "sha256": "2867dc2447b2386c6a3f830b3195734857b0c6184b25b8b616986312ed3a458b"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyCeilingRegistry.ts",
+      "sha256": "48444c5eef61660b6624cf9e817234f4d6c4ae077ceb0e7168f508ed14a70400"
+    },
+    {
+      "path": "sdk/ontology/objects/ThroughputProposal.ts",
+      "sha256": "0c31d4b364d6e9f0ea18c3108aca3485903e3e8b35623a1aa7e97deaee2ddb57"
+    },
+    {
+      "path": "sdk/ontology/objects/WoodProcessingBatch.ts",
+      "sha256": "c57c6d075fd80e24aaae37890a0ec954c55669b5eebe8a3b93e4f46fe2cf15d5"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
