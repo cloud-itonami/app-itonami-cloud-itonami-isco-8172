@@ -1,0 +1,2188 @@
+{
+  "actionTypes": {
+    "approve-blade-proximity-operation": {
+      "apiName": "approve-blade-proximity-operation",
+      "description": "Record a mandatory human sign-off for blade-proximity robot operations, always escalated regardless of confidence.",
+      "displayName": "Approve Blade Proximity",
+      "operations": [
+        {
+          "objectTypeApiName": "HumanApprovalRecord",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "approvalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovalId",
+          "required": true,
+          "typeClasses": []
+        },
+        "approverId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApproverId",
+          "required": true,
+          "typeClasses": []
+        },
+        "confidenceAtEscalation": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ConfidenceAtEscalation",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decidedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DecidedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "decision": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Decision",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "requiresMandatoryEscalation": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "RequiresMandatoryEscalation",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.approve-blade-proximity-operation",
+      "status": "ACTIVE"
+    },
+    "dispatch-monitoring-robot": {
+      "apiName": "dispatch-monitoring-robot",
+      "description": "Dispatch a plant monitoring robot to execute a gated hardware operation after governor approval.",
+      "displayName": "Dispatch Robot",
+      "operations": [
+        {
+          "objectTypeApiName": "PlantMonitoringRobot",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "batchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BatchId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentZoneId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentZoneId",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isOperational": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsOperational",
+          "required": false,
+          "typeClasses": []
+        },
+        "lastDispatchTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "LastDispatchTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "robotId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RobotId",
+          "required": true,
+          "typeClasses": []
+        },
+        "robotType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RobotType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.dispatch-monitoring-robot",
+      "status": "ACTIVE"
+    },
+    "govern-dust-level-check": {
+      "apiName": "govern-dust-level-check",
+      "description": "Evaluate a dust measurement against the safety ceiling and flag any exceedance for hold.",
+      "displayName": "Govern Dust Level",
+      "operations": [
+        {
+          "objectTypeApiName": "DustMeasurement",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "batchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BatchId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "dustLevelMicrograms": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "DustLevelMicrograms",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "exceedsCeiling": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "ExceedsCeiling",
+          "required": false,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "measuredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "MeasuredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "measurementId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MeasurementId",
+          "required": true,
+          "typeClasses": []
+        },
+        "registryId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistryId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "zoneId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ZoneId",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.govern-dust-level-check",
+      "status": "ACTIVE"
+    },
+    "intake-wood-processing-batch": {
+      "apiName": "intake-wood-processing-batch",
+      "description": "Register a new wood processing batch and transition it to the intake state for advisor evaluation.",
+      "displayName": "Intake Batch",
+      "operations": [
+        {
+          "objectTypeApiName": "WoodProcessingBatch",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "approvalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ApprovalId",
+          "required": false,
+          "typeClasses": []
+        },
+        "batchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BatchId",
+          "required": true,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "currentStage": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CurrentStage",
+          "required": false,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "intakeTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "IntakeTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "isHold": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsHold",
+          "required": false,
+          "typeClasses": []
+        },
+        "materialType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "MaterialType",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "volumeCubicMeters": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "VolumeCubicMeters",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.intake-wood-processing-batch",
+      "status": "ACTIVE"
+    },
+    "propose-throughput-rate": {
+      "apiName": "propose-throughput-rate",
+      "description": "Generate a throughput proposal for a batch, evaluated against the registered rated capacity ceiling.",
+      "displayName": "Propose Throughput",
+      "operations": [
+        {
+          "objectTypeApiName": "ThroughputProposal",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "batchId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "BatchId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isWithinCapacity": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsWithinCapacity",
+          "required": false,
+          "typeClasses": []
+        },
+        "proposalId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ProposalId",
+          "required": true,
+          "typeClasses": []
+        },
+        "proposedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ProposedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "proposedRateUnitsPerHour": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ProposedRateUnitsPerHour",
+          "required": true,
+          "typeClasses": []
+        },
+        "ratedCapacityUnitsPerHour": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RatedCapacityUnitsPerHour",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.propose-throughput-rate",
+      "status": "ACTIVE"
+    }
+  },
+  "actionTypesFullMetadata": {},
+  "interfaceTypes": {
+    "DomainGovernedArtifact": {
+      "allExtendsInterfaces": [],
+      "allLinks": {},
+      "allProperties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "allPropertiesV2": {},
+      "apiName": "DomainGovernedArtifact",
+      "description": "Common governed interface for cloud-itonami/app-itonami-cloud-itonami-isco-8172 under ADR-2608130100 and ADR-0093.",
+      "displayName": "DomainGovernedArtifact",
+      "extendsInterfaces": [],
+      "implementedByObjectTypes": [],
+      "links": {},
+      "properties": {
+        "egressPermitted": {
+          "apiName": "egressPermitted",
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+          "displayName": "Egress Permitted",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "typeClasses": []
+        },
+        "executionMode": {
+          "apiName": "executionMode",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Palantir OSDK governed execution mode.",
+          "displayName": "Execution Mode",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "typeClasses": []
+        },
+        "governanceStatus": {
+          "apiName": "governanceStatus",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "Fail-closed OSDK governance state.",
+          "displayName": "Governance Status",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "apiName": "validationDigest",
+          "dataType": {
+            "type": "string"
+          },
+          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+          "displayName": "Validation Digest",
+          "required": false,
+          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "typeClasses": []
+        }
+      },
+      "propertiesV2": {},
+      "rid": "ri.interface.DomainGovernedArtifact"
+    }
+  },
+  "objectTypes": {
+    "DustMeasurement": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "parentBatch",
+          "cardinality": "ONE",
+          "displayName": "parentBatch",
+          "foreignKeyPropertyApiName": "batchId",
+          "linkTypeRid": "ri.WoodProcessingBatch.batch-contains-dust-measurement.DustMeasurement",
+          "objectTypeApiName": "WoodProcessingBatch",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "governingRegistry",
+          "cardinality": "ONE",
+          "displayName": "governingRegistry",
+          "foreignKeyPropertyApiName": "registryId",
+          "linkTypeRid": "ri.SafetyCeilingRegistry.zone-has-safety-ceiling.DustMeasurement",
+          "objectTypeApiName": "SafetyCeilingRegistry",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "DustMeasurement",
+        "datasources": [],
+        "description": "A telemetry reading of airborne dust concentration at a specific plant zone, used to enforce the occupational safety ceiling invariant.",
+        "displayName": "Dust Measurement",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "measurementId",
+        "properties": {
+          "batchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BatchId",
+            "rid": "ri.DustMeasurement.batchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.DustMeasurement.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dustLevelMicrograms": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DustLevelMicrograms",
+            "rid": "ri.DustMeasurement.dustLevelMicrograms",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.DustMeasurement.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "exceedsCeiling": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "ExceedsCeiling",
+            "rid": "ri.DustMeasurement.exceedsCeiling",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.DustMeasurement.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.DustMeasurement.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "measuredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "MeasuredAt",
+            "rid": "ri.DustMeasurement.measuredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "measurementId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MeasurementId",
+            "rid": "ri.DustMeasurement.measurementId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistryId",
+            "rid": "ri.DustMeasurement.registryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.DustMeasurement.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.DustMeasurement.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "zoneId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ZoneId",
+            "rid": "ri.DustMeasurement.zoneId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.DustMeasurement",
+        "status": "ACTIVE",
+        "titleProperty": "measurementId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "HumanApprovalRecord": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "gatedBatches",
+          "cardinality": "MANY",
+          "displayName": "gatedBatches",
+          "linkTypeRid": "ri.HumanApprovalRecord.approval-gates-batch.WoodProcessingBatch",
+          "objectTypeApiName": "WoodProcessingBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "HumanApprovalRecord",
+        "datasources": [],
+        "description": "An audit-ledger entry recording a human sign-off decision, required for blade-proximity operations and blade-change maintenance per Trust Controls.",
+        "displayName": "Human Approval Record",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "approvalId",
+        "properties": {
+          "approvalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApprovalId",
+            "rid": "ri.HumanApprovalRecord.approvalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "approverId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApproverId",
+            "rid": "ri.HumanApprovalRecord.approverId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "confidenceAtEscalation": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ConfidenceAtEscalation",
+            "rid": "ri.HumanApprovalRecord.confidenceAtEscalation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.HumanApprovalRecord.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decidedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DecidedAt",
+            "rid": "ri.HumanApprovalRecord.decidedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "decision": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Decision",
+            "rid": "ri.HumanApprovalRecord.decision",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.HumanApprovalRecord.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.HumanApprovalRecord.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.HumanApprovalRecord.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "requiresMandatoryEscalation": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "RequiresMandatoryEscalation",
+            "rid": "ri.HumanApprovalRecord.requiresMandatoryEscalation",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.HumanApprovalRecord.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.HumanApprovalRecord.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.HumanApprovalRecord",
+        "status": "ACTIVE",
+        "titleProperty": "approvalId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "PlantMonitoringRobot": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "governingBatch",
+          "cardinality": "ONE",
+          "displayName": "governingBatch",
+          "foreignKeyPropertyApiName": "batchId",
+          "linkTypeRid": "ri.WoodProcessingBatch.governor-dispatches-robot.PlantMonitoringRobot",
+          "objectTypeApiName": "WoodProcessingBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "PlantMonitoringRobot",
+        "datasources": [],
+        "description": "An autonomous robotic agent that executes hardware operations only after governor gating approval; the governor never dispatches hardware directly.",
+        "displayName": "Plant Monitoring Robot",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "robotId",
+        "properties": {
+          "batchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BatchId",
+            "rid": "ri.PlantMonitoringRobot.batchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.PlantMonitoringRobot.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentZoneId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrentZoneId",
+            "rid": "ri.PlantMonitoringRobot.currentZoneId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.PlantMonitoringRobot.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.PlantMonitoringRobot.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.PlantMonitoringRobot.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isOperational": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsOperational",
+            "rid": "ri.PlantMonitoringRobot.isOperational",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "lastDispatchTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "LastDispatchTimestamp",
+            "rid": "ri.PlantMonitoringRobot.lastDispatchTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "robotId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RobotId",
+            "rid": "ri.PlantMonitoringRobot.robotId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "robotType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RobotType",
+            "rid": "ri.PlantMonitoringRobot.robotType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.PlantMonitoringRobot.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.PlantMonitoringRobot.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.PlantMonitoringRobot",
+        "status": "ACTIVE",
+        "titleProperty": "robotId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "SafetyCeilingRegistry": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "dustMeasurements",
+          "cardinality": "MANY",
+          "displayName": "dustMeasurements",
+          "linkTypeRid": "ri.SafetyCeilingRegistry.zone-has-safety-ceiling.DustMeasurement",
+          "objectTypeApiName": "DustMeasurement",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "SafetyCeilingRegistry",
+        "datasources": [],
+        "description": "Registered occupational safety and capacity ceilings for a plant zone or equipment line, enforced as hard invariants by the governor.",
+        "displayName": "Safety Ceiling Registry",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "registryId",
+        "properties": {
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.SafetyCeilingRegistry.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "dustCeilingMicrograms": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "DustCeilingMicrograms",
+            "rid": "ri.SafetyCeilingRegistry.dustCeilingMicrograms",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.SafetyCeilingRegistry.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.SafetyCeilingRegistry.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.SafetyCeilingRegistry.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.SafetyCeilingRegistry.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.SafetyCeilingRegistry.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registryId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistryId",
+            "rid": "ri.SafetyCeilingRegistry.registryId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "throughputCeilingUnitsPerHour": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ThroughputCeilingUnitsPerHour",
+            "rid": "ri.SafetyCeilingRegistry.throughputCeilingUnitsPerHour",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.SafetyCeilingRegistry.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.SafetyCeilingRegistry.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "zoneId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ZoneId",
+            "rid": "ri.SafetyCeilingRegistry.zoneId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.SafetyCeilingRegistry",
+        "status": "ACTIVE",
+        "titleProperty": "registryId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "ThroughputProposal": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "parentBatch",
+          "cardinality": "ONE",
+          "displayName": "parentBatch",
+          "foreignKeyPropertyApiName": "batchId",
+          "linkTypeRid": "ri.WoodProcessingBatch.batch-has-throughput-proposal.ThroughputProposal",
+          "objectTypeApiName": "WoodProcessingBatch",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "ThroughputProposal",
+        "datasources": [],
+        "description": "A proposed throughput rate for a processing stage, evaluated against the registered rated capacity ceiling.",
+        "displayName": "Throughput Proposal",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "proposalId",
+        "properties": {
+          "batchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BatchId",
+            "rid": "ri.ThroughputProposal.batchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.ThroughputProposal.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.ThroughputProposal.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.ThroughputProposal.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.ThroughputProposal.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isWithinCapacity": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsWithinCapacity",
+            "rid": "ri.ThroughputProposal.isWithinCapacity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProposalId",
+            "rid": "ri.ThroughputProposal.proposalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ProposedAt",
+            "rid": "ri.ThroughputProposal.proposedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "proposedRateUnitsPerHour": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ProposedRateUnitsPerHour",
+            "rid": "ri.ThroughputProposal.proposedRateUnitsPerHour",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ratedCapacityUnitsPerHour": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RatedCapacityUnitsPerHour",
+            "rid": "ri.ThroughputProposal.ratedCapacityUnitsPerHour",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.ThroughputProposal.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.ThroughputProposal.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.ThroughputProposal",
+        "status": "ACTIVE",
+        "titleProperty": "proposalId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "WoodProcessingBatch": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {
+        "DomainGovernedArtifact": {
+          "actionTypes": {},
+          "links": {},
+          "properties": {},
+          "propertiesV2": {}
+        }
+      },
+      "linkTypes": [
+        {
+          "apiName": "dustMeasurements",
+          "cardinality": "MANY",
+          "displayName": "dustMeasurements",
+          "linkTypeRid": "ri.WoodProcessingBatch.batch-contains-dust-measurement.DustMeasurement",
+          "objectTypeApiName": "DustMeasurement",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "throughputProposals",
+          "cardinality": "MANY",
+          "displayName": "throughputProposals",
+          "linkTypeRid": "ri.WoodProcessingBatch.batch-has-throughput-proposal.ThroughputProposal",
+          "objectTypeApiName": "ThroughputProposal",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "dispatchedRobots",
+          "cardinality": "MANY",
+          "displayName": "dispatchedRobots",
+          "linkTypeRid": "ri.WoodProcessingBatch.governor-dispatches-robot.PlantMonitoringRobot",
+          "objectTypeApiName": "PlantMonitoringRobot",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "approvingRecord",
+          "cardinality": "ONE",
+          "displayName": "approvingRecord",
+          "foreignKeyPropertyApiName": "approvalId",
+          "linkTypeRid": "ri.HumanApprovalRecord.approval-gates-batch.WoodProcessingBatch",
+          "objectTypeApiName": "HumanApprovalRecord",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "WoodProcessingBatch",
+        "datasources": [],
+        "description": "A single batch of wood material entering the processing pipeline, tracked through the intake-advise-govern-decide-commit/hold state machine.",
+        "displayName": "Wood Processing Batch",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "batchId",
+        "properties": {
+          "approvalId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ApprovalId",
+            "rid": "ri.WoodProcessingBatch.approvalId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "batchId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "BatchId",
+            "rid": "ri.WoodProcessingBatch.batchId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreatedAt",
+            "rid": "ri.WoodProcessingBatch.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "currentStage": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CurrentStage",
+            "rid": "ri.WoodProcessingBatch.currentStage",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "egressPermitted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "EgressPermitted",
+            "rid": "ri.WoodProcessingBatch.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "executionMode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ExecutionMode",
+            "rid": "ri.WoodProcessingBatch.executionMode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "governanceStatus": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernanceStatus",
+            "rid": "ri.WoodProcessingBatch.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "intakeTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "IntakeTimestamp",
+            "rid": "ri.WoodProcessingBatch.intakeTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isHold": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsHold",
+            "rid": "ri.WoodProcessingBatch.isHold",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "materialType": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "MaterialType",
+            "rid": "ri.WoodProcessingBatch.materialType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.WoodProcessingBatch.updatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "validationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ValidationDigest",
+            "rid": "ri.WoodProcessingBatch.validationDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "volumeCubicMeters": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "VolumeCubicMeters",
+            "rid": "ri.WoodProcessingBatch.volumeCubicMeters",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.WoodProcessingBatch",
+        "status": "ACTIVE",
+        "titleProperty": "batchId"
+      },
+      "sharedPropertyTypeMapping": {}
+    }
+  },
+  "ontology": {
+    "apiName": "cloudItonamiAppItonamiCloudItonamiIsco8172",
+    "description": "Ontology for ISCO-08 8172 wood processing plant operations, governing dust-level and throughput safety invariants through a langgraph state machine with human-approval interrupts.",
+    "displayName": "Wood Processing Plant Operations",
+    "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-817-v1"
+  },
+  "queryTypes": {},
+  "sharedPropertyTypes": {
+    "egressPermitted": {
+      "apiName": "egressPermitted",
+      "dataType": {
+        "type": "boolean"
+      },
+      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
+      "displayName": "Egress Permitted",
+      "rid": "ri.spt.egressPermitted",
+      "typeClasses": []
+    },
+    "executionMode": {
+      "apiName": "executionMode",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Palantir OSDK governed execution mode.",
+      "displayName": "Execution Mode",
+      "rid": "ri.spt.executionMode",
+      "typeClasses": []
+    },
+    "governanceStatus": {
+      "apiName": "governanceStatus",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "Fail-closed OSDK governance state.",
+      "displayName": "Governance Status",
+      "rid": "ri.spt.governanceStatus",
+      "typeClasses": []
+    },
+    "validationDigest": {
+      "apiName": "validationDigest",
+      "dataType": {
+        "type": "string"
+      },
+      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+      "displayName": "Validation Digest",
+      "rid": "ri.spt.validationDigest",
+      "typeClasses": []
+    }
+  },
+  "valueTypes": {}
+}
