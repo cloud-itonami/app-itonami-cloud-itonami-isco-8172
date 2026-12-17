@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WoodProcessingBatch } from './WoodProcessingBatch.js';
+import type { Isco8172SchemeEntry } from './Isco8172SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PlantMonitoringRobot {
+export namespace Isco8172Receipt {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'currentZoneId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastDispatchTimestamp'
-    | 'robotId'
-    | 'robotType'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governingBatch: $SingleLinkAccessor<WoodProcessingBatch>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco8172SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CurrentZoneId'
-     */
-    readonly currentZoneId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace PlantMonitoringRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDispatchTimestamp'
+     *   display name: 'ReceiptId'
      */
-    readonly lastDispatchTimestamp: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotType'
+     *   display name: 'RootCid'
      */
-    readonly robotType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace PlantMonitoringRobot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PlantMonitoringRobot, PlantMonitoringRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8172Receipt, Isco8172Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantMonitoringRobot.Props = keyof PlantMonitoringRobot.Props,
-  > = $Osdk.Instance<PlantMonitoringRobot, OPTIONS, K>;
+    K extends keyof Isco8172Receipt.Props = keyof Isco8172Receipt.Props,
+  > = $Osdk.Instance<Isco8172Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PlantMonitoringRobot.Props = keyof PlantMonitoringRobot.Props,
+    K extends keyof Isco8172Receipt.Props = keyof Isco8172Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PlantMonitoringRobot extends $ObjectTypeDefinition {
+export interface Isco8172Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PlantMonitoringRobot';
-  primaryKeyApiName: 'robotId';
+  apiName: 'Isco8172Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PlantMonitoringRobot.ObjectSet;
-    props: PlantMonitoringRobot.Props;
-    linksType: PlantMonitoringRobot.Links;
-    strictProps: PlantMonitoringRobot.StrictProps;
-    requiredProps: 'robotId';
-    apiName: 'PlantMonitoringRobot';
-    description: 'An autonomous robotic agent that executes hardware operations only after governor gating approval; the governor never dispatches hardware directly.';
-    displayName: 'Plant Monitoring Robot';
+    objectSet: Isco8172Receipt.ObjectSet;
+    props: Isco8172Receipt.Props;
+    linksType: Isco8172Receipt.Links;
+    strictProps: Isco8172Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco8172Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-8172.';
+    displayName: 'ISCO-8172 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,30 @@ export interface PlantMonitoringRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingBatch: $ObjectMetadata.Link<WoodProcessingBatch, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco8172SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'robotId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CurrentZoneId'
-       */
-      currentZoneId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface PlantMonitoringRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'OntologyVerificationState'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDispatchTimestamp'
+       *   display name: 'ReceiptId'
        */
-      lastDispatchTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotType'
+       *   display name: 'RootCid'
        */
-      robotType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface PlantMonitoringRobot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PlantMonitoringRobot';
+    rid: 'ri.Isco8172Receipt';
     status: 'ACTIVE';
-    titleProperty: 'robotId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PlantMonitoringRobot = {
+export const Isco8172Receipt = {
   type: 'object',
-  apiName: 'PlantMonitoringRobot',
+  apiName: 'Isco8172Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'robotId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PlantMonitoringRobot',
+    rid: 'ri.Isco8172Receipt',
   },
-} satisfies PlantMonitoringRobot & { internalDoNotUseMetadata: { rid: string } } as PlantMonitoringRobot;
+} satisfies Isco8172Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco8172Receipt;
