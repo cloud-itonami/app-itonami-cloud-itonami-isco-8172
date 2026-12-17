@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { WoodProcessingBatch } from './WoodProcessingBatch.js';
+import type { Isco8172ConceptNode } from './Isco8172ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ThroughputProposal {
+export namespace Isco8172CrosswalkEdge {
   export type PropertyKeys =
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isWithinCapacity'
-    | 'proposalId'
-    | 'proposedAt'
-    | 'proposedRateUnitsPerHour'
-    | 'ratedCapacityUnitsPerHour'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentBatch: $SingleLinkAccessor<WoodProcessingBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco8172ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -68,33 +82,33 @@ export namespace ThroughputProposal {
     /**
      *   property status: active
      *
-     *   display name: 'IsWithinCapacity'
+     *   display name: 'MappingRelation'
      */
-    readonly isWithinCapacity: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedRateUnitsPerHour'
+     *   display name: 'TargetConceptCode'
      */
-    readonly proposedRateUnitsPerHour: $PropType['double'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RatedCapacityUnitsPerHour'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly ratedCapacityUnitsPerHour: $PropType['double'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ThroughputProposal {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ThroughputProposal, ThroughputProposal.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco8172CrosswalkEdge, Isco8172CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThroughputProposal.Props = keyof ThroughputProposal.Props,
-  > = $Osdk.Instance<ThroughputProposal, OPTIONS, K>;
+    K extends keyof Isco8172CrosswalkEdge.Props = keyof Isco8172CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco8172CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ThroughputProposal.Props = keyof ThroughputProposal.Props,
+    K extends keyof Isco8172CrosswalkEdge.Props = keyof Isco8172CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ThroughputProposal extends $ObjectTypeDefinition {
+export interface Isco8172CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ThroughputProposal';
-  primaryKeyApiName: 'proposalId';
+  apiName: 'Isco8172CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ThroughputProposal.ObjectSet;
-    props: ThroughputProposal.Props;
-    linksType: ThroughputProposal.Links;
-    strictProps: ThroughputProposal.StrictProps;
-    requiredProps: 'proposalId';
-    apiName: 'ThroughputProposal';
-    description: 'A proposed throughput rate for a processing stage, evaluated against the registered rated capacity ceiling.';
-    displayName: 'Throughput Proposal';
+    objectSet: Isco8172CrosswalkEdge.ObjectSet;
+    props: Isco8172CrosswalkEdge.Props;
+    linksType: Isco8172CrosswalkEdge.Links;
+    strictProps: Isco8172CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco8172CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-8172 concepts to external registries.';
+    displayName: 'ISCO-8172 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,42 @@ export interface ThroughputProposal extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentBatch: $ObjectMetadata.Link<WoodProcessingBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco8172ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'proposalId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'CanonicalTargetId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +217,33 @@ export interface ThroughputProposal extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsWithinCapacity'
+       *   display name: 'MappingRelation'
        */
-      isWithinCapacity: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedRateUnitsPerHour'
+       *   display name: 'TargetConceptCode'
        */
-      proposedRateUnitsPerHour: $PropertyDef<'double', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RatedCapacityUnitsPerHour'
+       *   display name: 'TargetSchemeCode'
        */
-      ratedCapacityUnitsPerHour: $PropertyDef<'double', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ThroughputProposal extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ThroughputProposal';
+    rid: 'ri.Isco8172CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'proposalId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ThroughputProposal = {
+export const Isco8172CrosswalkEdge = {
   type: 'object',
-  apiName: 'ThroughputProposal',
+  apiName: 'Isco8172CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'proposalId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ThroughputProposal',
+    rid: 'ri.Isco8172CrosswalkEdge',
   },
-} satisfies ThroughputProposal & { internalDoNotUseMetadata: { rid: string } } as ThroughputProposal;
+} satisfies Isco8172CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco8172CrosswalkEdge;
